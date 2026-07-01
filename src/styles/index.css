@@ -1,0 +1,56 @@
+@import "tailwindcss";
+
+@theme {
+  --color-primary: #0091ff;
+  --color-navy: #1a1d23;
+  --color-navy-footer: #1a1c2e;
+  --color-body: #64748b;
+  --color-success: #22c55e;
+  --color-ai-border: #ef4444;
+  --color-stat-red: #ef4444;
+  --color-stat-purple: #8b5cf6;
+  --font-sans: "Plus Jakarta Sans", ui-sans-serif, system-ui, sans-serif;
+  --shadow-soft: 0 8px 32px rgba(0, 0, 0, 0.06);
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
+    *,
+    *::before,
+    *::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+    }
+  }
+
+  body {
+    @apply font-sans text-navy antialiased;
+    margin: 0;
+  }
+
+  :focus-visible {
+    @apply outline-2 outline-offset-2 outline-primary;
+  }
+}
+
+@layer utilities {
+  .gradient-hero {
+    background: radial-gradient(ellipse 80% 60% at 50% 0%, #e6f4fe 0%, #ffffff 70%);
+  }
+
+  .gradient-cta {
+    background: linear-gradient(135deg, #0091ff 0%, #0066cc 50%, #004999 100%);
+  }
+
+  .logo-grid-fade {
+    mask-image: linear-gradient(to bottom, black 60%, transparent 100%);
+  }
+}
