@@ -24,7 +24,7 @@ export function CTABannerSection() {
             viewport={{ once: true }}
           >
             <h2 className="mx-auto max-w-3xl text-3xl font-bold tracking-tight text-white sm:text-4xl lg:text-[2.75rem] lg:leading-tight">
-              {headlineLines.map((line, i) => (
+              {headlineLines.map((line) => (
                 <span key={line} className="block">
                   {line}
                 </span>
