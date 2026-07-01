@@ -1,9 +1,9 @@
-import { useCallback, useEffect, useState } from "react";
+import { useCallback, useEffect, useState, type ReactNode } from "react";
 import { ChevronLeft, ChevronRight, Pause, Play } from "lucide-react";
 import { cn } from "../../lib/cn";
 
 interface CarouselProps {
-  children: React.ReactNode[];
+  children: ReactNode[];
   autoPlay?: boolean;
   interval?: number;
   showControls?: boolean;

@@ -55,7 +55,7 @@ export function StatCard({
         />
       )}
       <p
-        ref={ref}
+        ref={ref as React.RefObject<HTMLParagraphElement>}
         className="text-3xl sm:text-4xl font-bold text-primary tabular-nums"
       >
         {display}

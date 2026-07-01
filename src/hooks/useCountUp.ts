@@ -8,7 +8,7 @@ export function useCountUp(
   decimals = 0,
 ) {
   const [display, setDisplay] = useState("0" + suffix);
-  const ref = useRef<HTMLSpanElement>(null);
+  const ref = useRef<HTMLElement>(null);
   const started = useRef(false);
 
   useEffect(() => {
