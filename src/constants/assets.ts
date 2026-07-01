@@ -13,8 +13,10 @@ export const ASSETS = {
     mobileLeft: "/assets/mockups/mobile-left.png",
     mobileCenter: "/assets/mockups/mobile-center.png",
     mobileRight: "/assets/mockups/mobile-right.png",
-    dashboardMain: "/assets/mockups/dashboard-main.png",
-    dashboardAttendance: "/assets/mockups/dashboard-attendance.png",
+    /** Recruitment dashboard — file is dashboard-attendance.png (1042×694) */
+    dashboardMain: "/assets/mockups/dashboard-attendance.png",
+    /** Attendance dashboard — file is dashboard-main.png (550×601) */
+    dashboardAttendance: "/assets/mockups/dashboard-main.png",
     dashboardFloatLeft1: "/assets/mockups/dashboard-float-left-1.png",
     dashboardFloatLeft2: "/assets/mockups/dashboard-float-left-2.png",
     dashboardFloatRight1: "/assets/mockups/dashboard-float-right-1.png",

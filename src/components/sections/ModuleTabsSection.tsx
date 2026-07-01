@@ -45,10 +45,11 @@ export function ModuleTabsSection() {
             <img
               src={ASSETS.mockups.dashboardMain}
               alt="Mega HCM recruitment analytics dashboard"
-              className="relative z-10 block w-full h-auto rounded-2xl shadow-[var(--shadow-soft)]"
-              width={1400}
-              height={820}
+              className="relative z-10 mx-auto block h-auto w-full max-w-[1042px] rounded-2xl shadow-[var(--shadow-soft)]"
+              width={1042}
+              height={694}
               loading="lazy"
+              decoding="async"
             />
             <img
               src={ASSETS.mockups.dashboardComponent1}

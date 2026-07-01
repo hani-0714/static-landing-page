@@ -48,10 +48,11 @@ export function FeatureSplitSection() {
               <img
                 src={ASSETS.mockups.dashboardAttendance}
                 alt="Attendance tracking dashboard"
-                className="relative z-10 block w-full h-auto rounded-xl shadow-lg"
-                width={900}
-                height={620}
+                className="relative z-10 mx-auto block h-auto w-full max-w-[550px] rounded-xl shadow-lg"
+                width={550}
+                height={601}
                 loading="lazy"
+                decoding="async"
               />
               <img
                 src={ASSETS.mockups.dashboardFloatLeft1}
