@@ -4,8 +4,7 @@ import {
   socialProofContent,
   socialProofStats,
 } from "../../data/stats";
-import { SECTION_IDS, scrollToSection } from "../../data/site";
-import { Button } from "../ui/Button";
+import { SECTION_IDS } from "../../data/site";
 import { Container } from "../ui/Container";
 import { SectionHeading } from "../ui/SectionHeading";
 import { StatCard } from "../ui/StatCard";
@@ -45,12 +44,6 @@ export function SocialProofSection() {
               height={40}
             />
           ))}
-        </div>
-
-        <div className="mt-10 text-center">
-          <Button onClick={() => scrollToSection(SECTION_IDS.testimonials)}>
-            View More Client Testimonials
-          </Button>
         </div>
       </Container>
     </section>

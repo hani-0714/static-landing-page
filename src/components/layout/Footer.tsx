@@ -21,7 +21,7 @@ export function Footer() {
         <div className="flex flex-col lg:flex-row lg:items-start lg:justify-between gap-8 mb-12">
           <div className="max-w-md">
             <a href="#" className="flex items-center gap-2 mb-4">
-              <img src={ASSETS.logo} alt="" width={36} height={36} className="h-9 w-9 brightness-0 invert" />
+              <img src={ASSETS.favicon} alt="" width={36} height={36} className="h-9 w-9" />
               <span className="text-xl font-bold">
                 Mega <span className="text-primary">HCM</span>
               </span>

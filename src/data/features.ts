@@ -10,11 +10,6 @@ export const featureHighlightCards: FeatureItem[] = [
   { title: "Risus nulla posuere", description: lorem },
 ];
 
-export const featureHighlightBottom = {
-  headline: "Sem gravida tincidunt scelerisque sedipsum",
-  body: lorem,
-};
-
 export const hubSpokeContent = {
   headline: "Sem gravida tincidunt scelerisque sedipsum",
   body: lorem,
@@ -65,7 +60,7 @@ export const logoGridContent = {
 };
 
 export const ctaBannerContent = {
-  headline: "Emper lectus dignissim risus nulla posuere.",
+  headline: ["Emper lectus dignissim", "risus nulla posuere."],
   subtext:
     "Request a free demo of Mega HCM to show you how to transform all your processes.",
 };

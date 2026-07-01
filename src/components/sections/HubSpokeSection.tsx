@@ -5,73 +5,87 @@ import { Container } from "../ui/Container";
 import { FeatureIcon } from "../ui/FeatureIcon";
 import { SectionHeading } from "../ui/SectionHeading";
 
+const FEATURE_COUNT = 7;
+/** Evenly spaced from top, clockwise */
+const START_ANGLE = -Math.PI / 2;
+const FEATURE_RADIUS = 38;
+const LINE_INNER = 14;
+const LINE_OUTER = 47;
+
+function hubAngle(index: number, offset = 0) {
+  return START_ANGLE + ((index + offset) / FEATURE_COUNT) * 2 * Math.PI;
+}
+
+function hubPoint(radius: number, angle: number) {
+  return {
+    x: 50 + radius * Math.cos(angle),
+    y: 50 + radius * Math.sin(angle),
+  };
+}
+
 /** Hub-and-spoke — radial features on desktop, vertical list on mobile */
 export function HubSpokeSection() {
-  const positions = [
-    "top-0 left-1/2 -translate-x-1/2",
-    "top-[12%] right-0",
-    "top-1/2 right-0 translate-y-[-50%]",
-    "bottom-[12%] right-0",
-    "bottom-0 left-1/2 -translate-x-1/2",
-    "bottom-[12%] left-0",
-    "top-1/2 left-0 translate-y-[-50%]",
-  ];
-
   return (
     <section className="py-16 lg:py-24 bg-[#F8FAFC] overflow-hidden">
       <Container>
         <SectionHeading title={hubSpokeContent.headline} subtitle={hubSpokeContent.body} />
 
         {/* Desktop radial layout */}
-        <div className="hidden lg:block relative mx-auto mt-16 h-[520px] max-w-4xl">
+        <div className="relative mx-auto mt-16 hidden h-[520px] max-w-4xl lg:block">
           <svg
-            className="absolute inset-0 w-full h-full pointer-events-none"
+            viewBox="0 0 100 100"
+            preserveAspectRatio="xMidYMid meet"
+            className="absolute inset-0 h-full w-full pointer-events-none"
             aria-hidden
           >
-            {hubFeatures.map((_, i) => {
-              const angle = (i / hubFeatures.length) * 2 * Math.PI - Math.PI / 2;
-              const cx = 50 + 38 * Math.cos(angle);
-              const cy = 50 + 38 * Math.sin(angle);
+            {Array.from({ length: FEATURE_COUNT }).map((_, i) => {
+              const angle = hubAngle(i, 0.5);
+              const inner = hubPoint(LINE_INNER, angle);
+              const outer = hubPoint(LINE_OUTER, angle);
               return (
                 <line
                   key={i}
-                  x1="50%"
-                  y1="50%"
-                  x2={`${cx}%`}
-                  y2={`${cy}%`}
-                  stroke="#0091FF"
-                  strokeWidth="1"
-                  strokeDasharray="6 4"
-                  opacity="0.4"
+                  x1={inner.x}
+                  y1={inner.y}
+                  x2={outer.x}
+                  y2={outer.y}
+                  stroke="#CBD5E1"
+                  strokeWidth="0.2"
+                  strokeDasharray="1.4 1"
+                  strokeLinecap="round"
                 />
               );
             })}
           </svg>
 
-          <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 z-10">
-            <div className="flex h-24 w-24 items-center justify-center rounded-full bg-primary shadow-lg">
-              <img src={ASSETS.logo} alt="Mega HCM" className="h-12 w-12 brightness-0 invert" />
+          <div className="absolute top-1/2 left-1/2 z-10 -translate-x-1/2 -translate-y-1/2">
+            <div className="flex h-24 w-24 items-center justify-center rounded-full bg-white shadow-[var(--shadow-soft)]">
+              <img src={ASSETS.favicon} alt="Mega HCM" className="h-14 w-14 object-contain" />
             </div>
           </div>
 
-          {hubFeatures.map((feat, i) => (
-            <motion.div
-              key={feat.title}
-              initial={{ opacity: 0, scale: 0.9 }}
-              whileInView={{ opacity: 1, scale: 1 }}
-              viewport={{ once: true }}
-              transition={{ delay: i * 0.08 }}
-              className={`absolute w-44 text-center ${positions[i]}`}
-            >
-              <FeatureIcon className="mx-auto mb-2" />
-              <p className="text-sm font-semibold text-navy">{feat.title}</p>
-              <p className="mt-1 text-xs text-body line-clamp-2">{feat.description}</p>
-            </motion.div>
-          ))}
+          {hubFeatures.map((feat, i) => {
+            const { x, y } = hubPoint(FEATURE_RADIUS, hubAngle(i));
+            return (
+              <motion.div
+                key={feat.title}
+                initial={{ opacity: 0, scale: 0.9 }}
+                whileInView={{ opacity: 1, scale: 1 }}
+                viewport={{ once: true }}
+                transition={{ delay: i * 0.08 }}
+                className="absolute z-10 w-40 -translate-x-1/2 -translate-y-1/2 text-center sm:w-44"
+                style={{ left: `${x}%`, top: `${y}%` }}
+              >
+                <FeatureIcon className="mx-auto mb-2" />
+                <p className="text-sm font-semibold text-navy">{feat.title}</p>
+                <p className="mt-1 line-clamp-2 text-xs text-body">{feat.description}</p>
+              </motion.div>
+            );
+          })}
         </div>
 
         {/* Mobile vertical list */}
-        <ul className="lg:hidden mt-12 space-y-6">
+        <ul className="mt-12 space-y-6 lg:hidden">
           {hubFeatures.map((feat, i) => (
             <motion.li
               key={feat.title}
@@ -79,12 +93,12 @@ export function HubSpokeSection() {
               whileInView={{ opacity: 1, x: 0 }}
               viewport={{ once: true }}
               transition={{ delay: i * 0.05 }}
-              className="flex gap-4 items-start"
+              className="flex items-start gap-4"
             >
               <FeatureIcon className="shrink-0" />
               <div>
                 <p className="font-semibold text-navy">{feat.title}</p>
-                <p className="text-sm text-body mt-1">{feat.description}</p>
+                <p className="mt-1 text-sm text-body">{feat.description}</p>
               </div>
             </motion.li>
           ))}

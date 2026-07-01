@@ -67,5 +67,8 @@ export interface FooterColumn {
 export interface IntegrationApp {
   name: string;
   icon: string;
-  position: { x: number; y: number };
+  /** 1-based grid column in the 5×3 integration layout */
+  col: number;
+  /** 1-based grid row in the 5×3 integration layout */
+  row: number;
 }

@@ -1,21 +1,25 @@
 import { ASSETS } from "../constants/assets";
 import type { IntegrationApp } from "../types";
 
-/** Integration hub apps with grid positions (percent) */
+/** Integration hub copy and 5×3 grid placements (matches Figma) */
 export const integrationsContent = {
   headline: "Works With Your Favourite Tools",
-  subtext: "Connect Mega HCM with your favorite platforms",
+  subtext: "Connect Mega HCM with your favourite platforms",
 };
 
+/** Ten partner logos arranged around the center hub */
 export const integrationApps: IntegrationApp[] = [
-  { name: "App 1", icon: ASSETS.logos[0], position: { x: 50, y: 8 } },
-  { name: "App 2", icon: ASSETS.logos[1], position: { x: 82, y: 22 } },
-  { name: "App 3", icon: ASSETS.logos[2], position: { x: 92, y: 50 } },
-  { name: "App 4", icon: ASSETS.logos[3], position: { x: 82, y: 78 } },
-  { name: "App 5", icon: ASSETS.logos[4], position: { x: 50, y: 92 } },
-  { name: "App 6", icon: ASSETS.logos[5], position: { x: 18, y: 78 } },
-  { name: "App 7", icon: ASSETS.logos[6], position: { x: 8, y: 50 } },
-  { name: "App 8", icon: ASSETS.logos[7], position: { x: 18, y: 22 } },
-  { name: "App 9", icon: ASSETS.logos[8], position: { x: 35, y: 15 } },
-  { name: "App 10", icon: ASSETS.logos[9], position: { x: 65, y: 15 } },
+  { name: "Partner 1", icon: ASSETS.logos[0], col: 1, row: 1 },
+  { name: "Partner 2", icon: ASSETS.logos[1], col: 1, row: 2 },
+  { name: "Partner 3", icon: ASSETS.logos[2], col: 2, row: 2 },
+  { name: "Partner 4", icon: ASSETS.logos[3], col: 1, row: 3 },
+  { name: "Partner 5", icon: ASSETS.logos[4], col: 2, row: 3 },
+  { name: "Partner 6", icon: ASSETS.logos[5], col: 3, row: 3 },
+  { name: "Partner 7", icon: ASSETS.logos[6], col: 4, row: 3 },
+  { name: "Partner 8", icon: ASSETS.logos[7], col: 5, row: 3 },
+  { name: "Partner 9", icon: ASSETS.logos[8], col: 5, row: 2 },
+  { name: "Partner 10", icon: ASSETS.logos[9], col: 5, row: 1 },
 ];
+
+/** Center hub sits at column 3, row 2 */
+export const INTEGRATION_HUB = { col: 3, row: 2 } as const;

@@ -12,32 +12,34 @@ export function MobileShowcaseSection() {
       <Container>
         <div className="rounded-3xl bg-[#E6F4FE]/40 p-6 lg:p-12">
           <div className="grid lg:grid-cols-2 gap-12 items-center">
-            {/* Phones — composite on mobile, 3 separate on desktop */}
-            <div className="relative flex items-end justify-center gap-2 sm:gap-4 min-h-[320px]">
+            {/* Phones — composite on mobile, overlapping trio on sm+ */}
+            <div className="relative flex items-center justify-center py-4 sm:py-6 min-h-[360px] sm:min-h-[420px] lg:min-h-[480px]">
               <img
                 src={ASSETS.mockups.phonesComposite}
                 alt="Mega HCM mobile app screens"
-                className="w-full max-w-sm mx-auto sm:hidden"
+                className="w-full max-w-md mx-auto sm:hidden drop-shadow-xl"
                 loading="lazy"
               />
-              <img
-                src={ASSETS.mockups.mobileLeft}
-                alt="Mobile app left screen"
-                className="hidden sm:block w-[28%] rounded-2xl shadow-lg self-end"
-                loading="lazy"
-              />
-              <img
-                src={ASSETS.mockups.mobileCenter}
-                alt="Mobile app center screen"
-                className="hidden sm:block w-[34%] rounded-2xl shadow-xl -mt-8 z-10"
-                loading="lazy"
-              />
-              <img
-                src={ASSETS.mockups.mobileRight}
-                alt="Mobile app right screen"
-                className="hidden sm:block w-[28%] rounded-2xl shadow-lg self-end"
-                loading="lazy"
-              />
+              <div className="hidden sm:flex items-center justify-center w-full max-w-[34rem] lg:max-w-[38rem] xl:max-w-[42rem] mx-auto">
+                <img
+                  src={ASSETS.mockups.mobileLeft}
+                  alt="Mobile app left screen"
+                  className="relative z-0 h-[17.5rem] sm:h-[19rem] lg:h-[21rem] xl:h-[23rem] w-auto shrink-0 -mr-[3.25rem] sm:-mr-[3.75rem] lg:-mr-[4.5rem] drop-shadow-lg"
+                  loading="lazy"
+                />
+                <img
+                  src={ASSETS.mockups.mobileCenter}
+                  alt="Mobile app center screen"
+                  className="relative z-10 h-[22rem] sm:h-[24rem] lg:h-[27rem] xl:h-[29.5rem] w-auto shrink-0 drop-shadow-2xl"
+                  loading="lazy"
+                />
+                <img
+                  src={ASSETS.mockups.mobileRight}
+                  alt="Mobile app right screen"
+                  className="relative z-0 h-[17.5rem] sm:h-[19rem] lg:h-[21rem] xl:h-[23rem] w-auto shrink-0 -ml-[3.25rem] sm:-ml-[3.75rem] lg:-ml-[4.5rem] drop-shadow-lg"
+                  loading="lazy"
+                />
+              </div>
             </div>
 
             <motion.div

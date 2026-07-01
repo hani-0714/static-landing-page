@@ -7,19 +7,30 @@ import { GradientBanner } from "../ui/GradientBanner";
 
 /** CTA banner — curved top edge, gradient bg, email capture */
 export function CTABannerSection() {
+  const headlineLines = Array.isArray(ctaBannerContent.headline)
+    ? ctaBannerContent.headline
+    : [ctaBannerContent.headline];
+
   return (
     <section id={SECTION_IDS.pricing}>
       <GradientBanner>
-        <Container id={SECTION_IDS.cta} className="text-center py-8 lg:py-12">
+        <Container
+          id={SECTION_IDS.cta}
+          className="scroll-mt-24 text-center"
+        >
           <motion.div
             initial={{ opacity: 0, y: 20 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
           >
-            <h2 className="text-2xl sm:text-3xl lg:text-4xl font-bold text-white tracking-tight max-w-2xl mx-auto">
-              {ctaBannerContent.headline}
+            <h2 className="mx-auto max-w-3xl text-3xl font-bold tracking-tight text-white sm:text-4xl lg:text-[2.75rem] lg:leading-tight">
+              {headlineLines.map((line, i) => (
+                <span key={line} className="block">
+                  {line}
+                </span>
+              ))}
             </h2>
-            <p className="mt-4 text-white/80 text-base sm:text-lg max-w-xl mx-auto">
+            <p className="mx-auto mt-4 max-w-xl text-base text-white/80 sm:text-lg">
               {ctaBannerContent.subtext}
             </p>
             <div className="mt-8">

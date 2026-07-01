@@ -14,7 +14,7 @@ export function FeatureSplitSection() {
   return (
     <section className="py-16 lg:py-24 bg-white">
       <Container>
-        <div className="grid lg:grid-cols-2 gap-12 lg:gap-16 items-center">
+        <div className="grid items-center gap-12 lg:grid-cols-[minmax(0,0.95fr)_minmax(0,1.05fr)] lg:gap-10 xl:gap-14">
           <motion.div
             initial={{ opacity: 0, x: -24 }}
             whileInView={{ opacity: 1, x: 0 }}
@@ -42,38 +42,42 @@ export function FeatureSplitSection() {
             initial={{ opacity: 0, x: 24 }}
             whileInView={{ opacity: 1, x: 0 }}
             viewport={{ once: true }}
-            className="relative rounded-3xl bg-[#E6F4FE]/50 p-6 lg:p-8"
+            className="relative w-full min-w-0 overflow-visible rounded-3xl bg-[#E6F4FE]/55 px-2 py-4 sm:px-3 sm:py-5 lg:px-4 lg:py-6"
           >
-            <img
-              src={ASSETS.mockups.dashboardAttendance}
-              alt="Attendance tracking dashboard"
-              className="w-full rounded-xl shadow-lg relative z-10"
-              loading="lazy"
-            />
-            <img
-              src={ASSETS.mockups.dashboardFloatLeft1}
-              alt=""
-              aria-hidden
-              className="absolute top-4 -left-4 w-[35%] rounded-lg shadow-md z-20 hidden sm:block"
-            />
-            <img
-              src={ASSETS.mockups.dashboardFloatLeft2}
-              alt=""
-              aria-hidden
-              className="absolute bottom-8 -left-2 w-[30%] rounded-lg shadow-md z-20 hidden sm:block"
-            />
-            <img
-              src={ASSETS.mockups.dashboardFloatRight1}
-              alt=""
-              aria-hidden
-              className="absolute top-12 -right-4 w-[32%] rounded-lg shadow-md z-20 hidden sm:block"
-            />
-            <img
-              src={ASSETS.mockups.dashboardFloatRight2}
-              alt=""
-              aria-hidden
-              className="absolute bottom-4 -right-2 w-[28%] rounded-lg shadow-md z-20 hidden sm:block"
-            />
+            <div className="relative w-full">
+              <img
+                src={ASSETS.mockups.dashboardAttendance}
+                alt="Attendance tracking dashboard"
+                className="relative z-10 block w-full h-auto rounded-xl shadow-lg"
+                width={900}
+                height={620}
+                loading="lazy"
+              />
+              <img
+                src={ASSETS.mockups.dashboardFloatLeft1}
+                alt=""
+                aria-hidden
+                className="absolute top-[4%] -left-2 z-20 hidden w-[28%] max-w-[160px] rounded-lg shadow-md sm:block lg:-left-4 lg:max-w-[190px]"
+              />
+              <img
+                src={ASSETS.mockups.dashboardFloatLeft2}
+                alt=""
+                aria-hidden
+                className="absolute bottom-[10%] -left-1 z-20 hidden w-[24%] max-w-[140px] rounded-lg shadow-md sm:block lg:-left-3"
+              />
+              <img
+                src={ASSETS.mockups.dashboardFloatRight1}
+                alt=""
+                aria-hidden
+                className="absolute top-[10%] -right-2 z-20 hidden w-[26%] max-w-[150px] rounded-lg shadow-md sm:block lg:-right-4 lg:max-w-[180px]"
+              />
+              <img
+                src={ASSETS.mockups.dashboardFloatRight2}
+                alt=""
+                aria-hidden
+                className="absolute bottom-[6%] -right-1 z-20 hidden w-[22%] max-w-[130px] rounded-lg shadow-md sm:block lg:-right-3"
+              />
+            </div>
           </motion.div>
         </div>
       </Container>

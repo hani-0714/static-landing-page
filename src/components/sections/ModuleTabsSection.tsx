@@ -7,7 +7,7 @@ import { Container } from "../ui/Container";
 import { SectionHeading } from "../ui/SectionHeading";
 import { TabPill } from "../ui/TabPill";
 
-/** Module tabs — pills, two-col copy, bento dashboard mockup */
+/** Module tabs — pills, headline/body split, bento dashboard mockup */
 export function ModuleTabsSection() {
   const [activeId, setActiveId] = useState(moduleTabs[0].id);
   const active = moduleTabs.find((t) => t.id === activeId) ?? moduleTabs[0];
@@ -17,7 +17,7 @@ export function ModuleTabsSection() {
       <Container>
         <SectionHeading title={moduleTabsSection.headline} subtitle={moduleTabsSection.intro} />
 
-        <div className="mt-10 flex justify-center">
+        <div className="mt-10 flex justify-center overflow-x-auto pb-2">
           <TabPill
             items={moduleTabs.map((t) => ({ id: t.id, label: t.label }))}
             activeId={activeId}
@@ -32,46 +32,43 @@ export function ModuleTabsSection() {
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
             transition={{ duration: 0.3 }}
-            className="mt-10 grid lg:grid-cols-2 gap-8 items-start"
+            className="mt-10 grid gap-6 lg:grid-cols-2 lg:gap-12"
           >
-            <div>
-              <h3 className="text-xl font-bold text-navy">{active.headline}</h3>
-              <p className="mt-4 text-body leading-relaxed">{active.body}</p>
-            </div>
-            <div>
-              <h3 className="text-xl font-bold text-navy">{active.headline}</h3>
-              <p className="mt-4 text-body leading-relaxed">{active.body}</p>
-            </div>
+            <h3 className="text-xl font-bold text-navy lg:text-2xl">{active.headline}</h3>
+            <p className="text-body leading-relaxed">{active.body}</p>
           </motion.div>
         </AnimatePresence>
 
-        <div className="mt-12 relative">
-          <img
-            src={ASSETS.mockups.dashboardMain}
-            alt="Mega HCM analytics dashboard with charts and KPIs"
-            className="w-full rounded-2xl shadow-[var(--shadow-soft)]"
-            width={1200}
-            height={700}
-            loading="lazy"
-          />
-          <img
-            src={ASSETS.mockups.dashboardComponent1}
-            alt=""
-            aria-hidden
-            className="absolute top-[8%] left-[4%] w-[28%] rounded-lg shadow-md hidden md:block"
-          />
-          <img
-            src={ASSETS.mockups.dashboardComponent2}
-            alt=""
-            aria-hidden
-            className="absolute top-[35%] right-[6%] w-[22%] rounded-lg shadow-md hidden md:block"
-          />
-          <img
-            src={ASSETS.mockups.dashboardComponent3}
-            alt=""
-            aria-hidden
-            className="absolute bottom-[10%] left-[30%] w-[24%] rounded-lg shadow-md hidden lg:block"
-          />
+        {/* Bento dashboard — full-width recruitment mockup with floating overlays */}
+        <div className="relative mt-10 w-full overflow-visible rounded-3xl bg-[#E6F4FE]/55 px-3 py-6 sm:px-5 sm:py-8 lg:px-6 lg:py-10">
+          <div className="relative w-full">
+            <img
+              src={ASSETS.mockups.dashboardMain}
+              alt="Mega HCM recruitment analytics dashboard"
+              className="relative z-10 block w-full h-auto rounded-2xl shadow-[var(--shadow-soft)]"
+              width={1400}
+              height={820}
+              loading="lazy"
+            />
+            <img
+              src={ASSETS.mockups.dashboardComponent1}
+              alt=""
+              aria-hidden
+              className="absolute -left-1 top-[5%] z-20 hidden w-[26%] max-w-[280px] rounded-xl shadow-lg md:block lg:-left-3"
+            />
+            <img
+              src={ASSETS.mockups.dashboardComponent2}
+              alt=""
+              aria-hidden
+              className="absolute -right-1 top-[16%] z-20 hidden w-[24%] max-w-[260px] rounded-xl shadow-lg md:block lg:-right-3"
+            />
+            <img
+              src={ASSETS.mockups.dashboardComponent3}
+              alt=""
+              aria-hidden
+              className="absolute bottom-[2%] left-[20%] z-20 hidden w-[22%] max-w-[240px] rounded-xl shadow-lg lg:block"
+            />
+          </div>
         </div>
       </Container>
     </section>

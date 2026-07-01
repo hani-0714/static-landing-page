@@ -16,6 +16,7 @@
 @layer base {
   html {
     scroll-behavior: smooth;
+    scroll-padding-top: 5.5rem;
   }
 
   @media (prefers-reduced-motion: reduce) {
@@ -48,10 +49,6 @@
 
   .gradient-cta {
     background: linear-gradient(135deg, #0091ff 0%, #0066cc 50%, #004999 100%);
-  }
-
-  .logo-grid-fade {
-    mask-image: linear-gradient(to bottom, black 60%, transparent 100%);
   }
 
   .sr-only {

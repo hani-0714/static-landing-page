@@ -1,14 +1,10 @@
 import { motion } from "framer-motion";
-import {
-  featureHighlightBottom,
-  featureHighlightCards,
-} from "../../data/features";
+import { featureHighlightCards } from "../../data/features";
 import { SECTION_IDS } from "../../data/site";
 import { Container } from "../ui/Container";
 import { FeatureIcon } from "../ui/FeatureIcon";
-import { SectionHeading } from "../ui/SectionHeading";
 
-/** Feature highlight — 3 icon cards + centered copy below */
+/** Feature highlight — 3 icon cards */
 export function FeatureHighlightSection() {
   return (
     <section id={SECTION_IDS.resources} className="py-16 lg:py-24 bg-white">
@@ -29,13 +25,6 @@ export function FeatureHighlightSection() {
               <p className="mt-2 text-sm text-body leading-relaxed">{card.description}</p>
             </motion.div>
           ))}
-        </div>
-
-        <div className="mt-16">
-          <SectionHeading
-            title={featureHighlightBottom.headline}
-            subtitle={featureHighlightBottom.body}
-          />
         </div>
       </Container>
     </section>

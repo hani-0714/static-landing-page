@@ -6,6 +6,7 @@ import { SECTION_IDS, scrollToSection } from "../../data/site";
 import { useScrolled } from "../../hooks/useScrollReveal";
 import { cn } from "../../lib/cn";
 import { Button } from "../ui/Button";
+import { Container } from "../ui/Container";
 import { MobileNav } from "./MobileNav";
 
 /** Sticky header — logo left, centered nav, CTA right */
@@ -31,13 +32,13 @@ export function Header() {
         className={cn(
           "sticky top-0 z-50 transition-all duration-300",
           scrolled
-            ? "bg-white/90 backdrop-blur-md shadow-sm border-b border-gray-100"
+            ? "border-b border-gray-100 bg-white/95 shadow-sm backdrop-blur-md"
             : "bg-transparent",
         )}
       >
-        <div className="mx-auto grid max-w-7xl grid-cols-[1fr_auto_1fr] items-center gap-4 px-4 py-4 lg:px-8">
+        <Container className="grid grid-cols-[1fr_auto_1fr] items-center gap-4 py-4">
           <a href="#" className="flex items-center gap-2" aria-label="Mega HCM home">
-            <img src={ASSETS.logo} alt="" width={32} height={32} className="h-8 w-8" />
+            <img src={ASSETS.favicon} alt="" width={32} height={32} className="h-8 w-8" />
             <span className="text-lg font-bold text-navy">
               Mega <span className="text-primary">HCM</span>
             </span>
@@ -74,7 +75,7 @@ export function Header() {
               {mobileOpen ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
             </button>
           </div>
-        </div>
+        </Container>
       </header>
 
       <MobileNav

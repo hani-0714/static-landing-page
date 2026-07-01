@@ -1,6 +1,7 @@
 /** Single source of truth — all public asset paths */
 export const ASSETS = {
   logo: "/assets/logo/companylogo.svg",
+  favicon: "/assets/logo/favicon.svg",
   hero: {
     liveCoaching: "/assets/hero/live-coaching.png",
     smartHiring: "/assets/hero/smart-hiring.png",
@@ -21,6 +22,7 @@ export const ASSETS = {
     dashboardComponent1: "/assets/mockups/dashboard-component-1.png",
     dashboardComponent2: "/assets/mockups/dashboard-component-2.png",
     dashboardComponent3: "/assets/mockups/dashboard-component-3.png",
+    logoContainer: "/assets/mockups/logocontainer.png",
   },
   logos: Array.from({ length: 11 }, (_, i) => `/assets/logos/logo${i + 1}.svg`),
   badges: {
